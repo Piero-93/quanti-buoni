@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Buoni pasto</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>try { var t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <header class="totale">
+    <div class="riga-totale">
+      <div class="sx">
+        <button type="button" id="tema" class="cambia-tema"></button>
+        <span class="etichetta">Totale spesa</span>
+      </div>
+      <span id="totale" class="importo">0,00 €</span>
+    </div>
+    <nav class="schede" role="tablist">
+      <button type="button" role="tab" id="scheda-spesa" data-scheda="spesa" aria-selected="true" aria-controls="pannello-spesa">Spesa</button>
+      <button type="button" role="tab" id="scheda-buoni" data-scheda="buoni" aria-selected="false" aria-controls="pannello-buoni">Buoni</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="pannello-spesa" role="tabpanel" aria-labelledby="scheda-spesa">
+      <div id="righe"></div>
+      <div class="azioni">
+        <button type="button" id="aggiungi" class="secondario">+ Articolo</button>
+        <button type="button" id="nuova" class="secondario">Nuova spesa</button>
+      </div>
+    </section>
+
+    <section id="pannello-buoni" role="tabpanel" aria-labelledby="scheda-buoni" hidden>
+      <div class="tagli">
+        <span class="tagli-titolo">Buoni che hai</span>
+        <div id="tagli" role="group" aria-label="Buoni che hai"></div>
+        <button type="button" id="modifica-tagli" class="modifica">Modifica</button>
+      </div>
+      <div id="risultati"></div>
+    </section>
+  </main>
+
+  <dialog id="conferma" class="conferma" aria-labelledby="conferma-titolo">
+    <form method="dialog" class="scheda-conferma">
+      <h3 id="conferma-titolo">Nuova spesa?</h3>
+      <p>Gli articoli inseriti verranno cancellati.</p>
+      <div class="bottoni">
+        <button value="annulla" class="secondario" autofocus>Annulla</button>
+        <button value="ok" class="pericolo">Cancella tutto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="editor" class="conferma editor" aria-labelledby="editor-titolo">
+    <form method="dialog" class="scheda-conferma">
+      <h3 id="editor-titolo">I tuoi buoni</h3>
+      <p>Scrivi il valore di ogni buono. Puoi toglierne o aggiungerne.</p>
+      <div id="editor-righe"></div>
+      <button type="button" id="editor-aggiungi" class="secondario aggiungi">+ Aggiungi buono</button>
+      <div class="riga-massimo">
+        <label for="editor-massimo">Massimo di buoni per spesa</label>
+        <div class="stepper">
+          <button type="button" data-azione="meno" aria-label="Diminuisci">−</button>
+          <input type="text" id="editor-massimo" inputmode="numeric" enterkeyhint="done" autocomplete="off">
+          <button type="button" data-azione="piu" aria-label="Aumenta">+</button>
+        </div>
+      </div>
+      <button type="button" id="editor-ripristina" class="testuale">Ripristina i valori iniziali</button>
+      <div class="bottoni">
+        <button value="annulla" class="secondario">Annulla</button>
+        <button value="salva" class="primario">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js?v=6"></script>
+</body>
+</html>
